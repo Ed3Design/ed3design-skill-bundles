@@ -31,7 +31,6 @@ ctx = (
 print(json.dumps({
     'hookSpecificOutput': {
         'hookEventName': 'PreToolUse',
-        'permissionDecision': 'allow',
         'additionalContext': ctx,
     }
 }))

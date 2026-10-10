@@ -34,8 +34,10 @@ All notable changes to this repository are tracked here. The format follows [Kee
      hook that exits 0 goes to the debug log only, never the transcript, and Claude
      never sees it."* Each hook's own comment claimed the opposite. They now emit
      `hookSpecificOutput.additionalContext`, which is the documented channel, and
-     `permissionDecision: "allow"` for the PreToolUse ones (that value does **not**
-     bypass the permission system — the call still goes through the normal flow).
+     deliberately **no** `permissionDecision`: per the hook docs, `"allow"` skips the
+     permission prompt, so a warn-only hook that returned it would auto-approve the
+     very command it warns about (e.g. `git push --no-verify`). Without a decision
+     the normal permission flow applies unchanged.
   2. Every hook invoked `python3` unconditionally to parse its stdin JSON. Where
      only `python` exists, the parse failed silently, the extracted command came
      back empty and the trigger was never evaluated. Resolved once per hook via
